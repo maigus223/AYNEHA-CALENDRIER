@@ -6,6 +6,9 @@ Horloge et calendrier en direct où l'heure, le jour, le mois et l'année s'affi
 
 **En ligne / Live : https://maigus223.github.io/AYNEHA-CALENDRIER/**
 
+## Version 2.2.3
+- Police **Ayneha Pro 4.0** (même police que le site ayneha.org)
+
 ## Notes
 - 7 jours et 12 mois songhay transcrits en AYNEHA.
 - Année songhay = année grégorienne + 2001.
