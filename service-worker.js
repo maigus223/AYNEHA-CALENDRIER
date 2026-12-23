@@ -3,6 +3,8 @@
 // Changer VERSION à chaque mise en ligne (même numéro que version.txt).
 const VERSION = '2.2.3';
 const CACHE_NAME = 'horloge-ayneha-' + VERSION;
+// N'efface que ses propres anciens caches : les autres outils partagent la même adresse.
+const PREFIXES = ['horloge-ayneha-'];
 const ASSETS = [
   './',
   './index.html',
@@ -22,7 +24,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && PREFIXES.some((p) => k.startsWith(p))).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
